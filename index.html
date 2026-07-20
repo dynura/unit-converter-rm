@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit Converter Web App</title>
+    <meta name="description" content="A simple unit converter web app.">
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="app-header">
+        <div class="logo-group">
+            <h1>Convert</h1>
+            <span class="badge">SYSTEM</span>
+        </div>
+        <button id="theme-toggle" class="btn-toggle" aria-label="Toggle Dark Mode">DARK</button>
+    </header>
+
+    <main class="app-container">
+        <div class="converter-card">
+            
+            <!-- Category Custom Dropdown -->
+            <div class="dropdown" id="dropdown-category">
+                <span id="label-category" class="dropdown-label">Category</span>
+                <button type="button" class="dropdown-trigger" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="label-category">
+                    <span class="dropdown-value">Temperature</span>
+                    <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                </button>
+                <ul class="dropdown-menu" role="listbox" aria-labelledby="label-category" tabindex="-1">
+                    <li class="dropdown-item" role="option" data-value="temperature" aria-selected="true">Temperature</li>
+                    <li class="dropdown-item" role="option" data-value="length" aria-selected="false">Length</li>
+                    <li class="dropdown-item" role="option" data-value="weight" aria-selected="false">Weight</li>
+                </ul>
+            </div>
+
+            <!-- Value Input Field -->
+            <div class="form-group">
+                <label for="value-input" class="dropdown-label">Value</label>
+                <input type="number" id="value-input" value="0">
+            </div>
+
+            <!-- From Unit Custom Dropdown -->
+            <div class="dropdown" id="dropdown-from">
+                <span id="label-from" class="dropdown-label">From</span>
+                <button type="button" class="dropdown-trigger" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="label-from">
+                    <span class="dropdown-value">Choose unit...</span>
+                    <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                </button>
+                <ul class="dropdown-menu" role="listbox" aria-labelledby="label-from" tabindex="-1"></ul>
+            </div>
+
+            <!-- To Unit Custom Dropdown -->
+            <div class="dropdown" id="dropdown-to">
+                <span id="label-to" class="dropdown-label">To</span>
+                <button type="button" class="dropdown-trigger" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="label-to">
+                    <span class="dropdown-value">Choose unit...</span>
+                    <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                </button>
+                <ul class="dropdown-menu" role="listbox" aria-labelledby="label-to" tabindex="-1"></ul>
+            </div>
+
+            <button class="action-btn" id="convertBtn">Convert Matrix</button>
+
+            <div class="result-display" id="resultDisplay"></div>
+        </div>
+    </main>
+
+    <footer class="project-footer">
+            <p>&copy; 2026 Node.js Project. For personal use only.</p>
+            <p class="credit-text">Inspired by the roadmap.sh component engineering tracks.</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
